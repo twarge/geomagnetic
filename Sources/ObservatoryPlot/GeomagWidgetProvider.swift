@@ -128,7 +128,7 @@ struct GeomagWidgetProvider: TimelineProvider {
         GeomagEntry(date: Date(), snapshot: GeomagWidgetData.placeholder(range: range(for: context.family)))
     }
 
-    func getSnapshot(in context: Context, completion: @escaping (GeomagEntry) -> Void) {
+    func getSnapshot(in context: Context, completion: @escaping @Sendable (GeomagEntry) -> Void) {
         let range = self.range(for: context.family)
         if context.isPreview {
             completion(GeomagEntry(date: Date(), snapshot: GeomagWidgetData.placeholder(range: range)))
@@ -140,7 +140,7 @@ struct GeomagWidgetProvider: TimelineProvider {
         }
     }
 
-    func getTimeline(in context: Context, completion: @escaping (Timeline<GeomagEntry>) -> Void) {
+    func getTimeline(in context: Context, completion: @escaping @Sendable (Timeline<GeomagEntry>) -> Void) {
         let range = self.range(for: context.family)
         let scrollKind = self.scrollKind(for: context.family)
         Task {

@@ -5,13 +5,14 @@
 # location, and normal signing — so the products are byte-for-byte what ⌘B produces.
 # Override the simulators with IOS_SIM / WATCH_SIM if the defaults aren't installed.
 
-IOS_SIM ?= iPhone 17 Pro
-WATCH_SIM ?= Apple Watch Series 11 (46mm)
+IOS_SIM ?= iPhone 18 Pro
+WATCH_SIM ?= Apple Watch Series 12 (46mm)
+VISION_SIM ?= Apple Vision Pro
 PROJECT := Geomagnetic.xcodeproj
 
-.PHONY: all macos ios watchos help
+.PHONY: all macos ios visionos watchos help
 
-all: macos ios watchos ## Build every platform
+all: macos ios visionos watchos ## Build every platform
 
 macos: ## Build the macOS app
 	xcodebuild -project $(PROJECT) -scheme Observatory \
@@ -20,6 +21,10 @@ macos: ## Build the macOS app
 ios: ## Build the iOS app for the simulator
 	xcodebuild -project $(PROJECT) -scheme Observatory \
 	  -destination 'platform=iOS Simulator,name=$(IOS_SIM)' build
+
+visionos: ## Build the visionOS app for the simulator
+	xcodebuild -project $(PROJECT) -scheme Observatory \
+	  -destination 'platform=visionOS Simulator,name=$(VISION_SIM)' build
 
 watchos: ## Build the watch app for the simulator
 	xcodebuild -project $(PROJECT) -scheme ObservatoryWatch \

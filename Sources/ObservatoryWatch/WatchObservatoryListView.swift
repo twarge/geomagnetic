@@ -6,7 +6,7 @@ import SwiftUI
 /// Observatory picker for the watch: favorites first, then the rest. Tapping selects and
 /// pops back to the field view.
 struct WatchObservatoryListView: View {
-    @ObservedObject var model: WatchViewModel
+    var model: WatchViewModel
     @Environment(\.dismiss) private var dismiss
 
     private var favorites: [GeomagObservatory] {

@@ -146,17 +146,14 @@ struct GeomagExport {
                     hasValue = true
                 }
                 guard hasValue else { continue }   // all-gap rows are noise
-                text += Self.timeFormatter.string(from: Date(timeIntervalSince1970: time)) + row + "\n"
+                text += Self.timeFormat.format(Date(timeIntervalSince1970: time)) + row + "\n"
             }
         }
         return Data(text.utf8)
     }
 
-    private static let timeFormatter: ISO8601DateFormatter = {
-        let formatter = ISO8601DateFormatter()
-        formatter.formatOptions = [.withInternetDateTime]
-        return formatter
-    }()
+    /// "2026-08-17T12:34:00Z", as `ISO8601DateFormatter`'s `.withInternetDateTime` wrote it.
+    private static let timeFormat = Date.ISO8601FormatStyle()
 }
 
 /// One artifact of an export, typed for transfer through the share sheet. A single type

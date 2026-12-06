@@ -3,14 +3,14 @@
 
 import SwiftUI
 
-@MainActor
-final class WatchViewModel: ObservableObject {
-    @Published var code: String
-    @Published var range: ObservatoryTimeRange
-    @Published private(set) var result: GeomagSeriesResult?
-    @Published private(set) var isLoading = false
-    @Published private(set) var errorMessage: String?
-    @Published private(set) var lastFetchFailed = false
+@MainActor @Observable
+final class WatchViewModel {
+    var code: String
+    var range: ObservatoryTimeRange
+    private(set) var result: GeomagSeriesResult?
+    private(set) var isLoading = false
+    private(set) var errorMessage: String?
+    private(set) var lastFetchFailed = false
 
     /// Why the data is old, when it is: mirror unreachable vs. the source being behind.
     var dataStatusMessage: String? {

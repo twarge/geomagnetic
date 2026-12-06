@@ -25,7 +25,7 @@ struct ObsLinePlotView: View {
 
     @State private var dragSelectionRect: CGRect?
     @State private var activeZoomUndoStart: ObsPlotViewport?
-    @StateObject private var undoTarget = ObsPlotUndoTarget()
+    @State private var undoTarget = ObsPlotUndoTarget()
 
     init(series: [ObsLineSeries],
          xAxis: ObsXAxisKind,

@@ -1,6 +1,6 @@
 # Observatory
 
-Observatory is a cross-platform Apple app (iOS, iPadOS, macOS, watchOS) for viewing
+Observatory is a cross-platform Apple app (iOS, iPadOS, macOS, visionOS, watchOS) for viewing
 [INTERMAGNET](https://intermagnet.org) geomagnetic observatory data. It fetches one-minute
 field measurements from the Edinburgh Geomagnetic Information Node (GIN), caches them, and
 plots them with an interactive, zoomable time-series chart. It ships with home-screen and
@@ -106,6 +106,9 @@ All targets compile `ObservatoryCore` + `ObservatoryPlot` directly (no embedded 
 
 ## Building
 
+Requires Xcode 27 and runs on iOS, iPadOS, macOS, visionOS and watchOS **27.0** or later.
+All targets compile in the Swift 6 language mode.
+
 `Geomagnetic.xcodeproj` is the source of truth, managed in Xcode. Open it and run the
 **Observatory** or **ObservatoryWatch** scheme; there are no external dependencies, and the
 embedded targets (widgets, the watch companion) build automatically.
@@ -117,7 +120,7 @@ being linked as a framework.
 To build every platform from the command line (identical to Xcode's Build):
 
 ```sh
-make                                      # macOS, iOS simulator, watchOS simulator
+make                                      # macOS, iOS, visionOS and watchOS simulators
 ```
 
 Command line, single platform:
@@ -126,9 +129,9 @@ Command line, single platform:
 xcodebuild -project Geomagnetic.xcodeproj -scheme Observatory \
   -destination 'platform=macOS' build
 xcodebuild -project Geomagnetic.xcodeproj -scheme Observatory \
-  -destination 'platform=iOS Simulator,name=iPhone 17 Pro' build
+  -destination 'platform=iOS Simulator,name=iPhone 18 Pro' build
 xcodebuild -project Geomagnetic.xcodeproj -scheme ObservatoryWatch \
-  -destination 'platform=watchOS Simulator,name=Apple Watch Series 11 (46mm)' build
+  -destination 'platform=watchOS Simulator,name=Apple Watch Series 12 (46mm)' build
 ```
 
 ### Signing & App Group

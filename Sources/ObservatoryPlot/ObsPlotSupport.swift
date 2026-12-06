@@ -154,8 +154,9 @@ struct ObsPlotResetButton: View {
 }
 
 /// Private undo for plot zoom/pan so it never marks anything "edited" (ported from HiDeF).
+/// Held in `@State` only for its identity; nothing in it is observed.
 @MainActor
-final class ObsPlotUndoTarget: ObservableObject {
+final class ObsPlotUndoTarget {
     let manager = UndoManager()
     var onRestore: ((ObsPlotViewport) -> Void)?
 

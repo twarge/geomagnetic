@@ -4,7 +4,7 @@
 import SwiftUI
 
 struct WatchRootView: View {
-    @StateObject private var model = WatchViewModel()
+    @State private var model = WatchViewModel()
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {

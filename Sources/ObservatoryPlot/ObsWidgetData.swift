@@ -221,7 +221,7 @@ func withTimeout<T: Sendable>(seconds: Double, _ work: @escaping @Sendable () as
     await withTaskGroup(of: T?.self) { group in
         group.addTask { await work() }
         group.addTask {
-            try? await Task.sleep(nanoseconds: UInt64(max(0, seconds) * 1_000_000_000))
+            try? await Task.sleep(for: .seconds(max(0, seconds)))
             return nil
         }
         let first = await group.next() ?? nil

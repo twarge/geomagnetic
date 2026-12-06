@@ -7,11 +7,11 @@ import SwiftUI
 /// (the repository fetches only the days that aren't already cached) and exposes the
 /// result to the plot. Element selection and the time range persist to the shared App
 /// Group so the widgets and watch reflect the same view.
-@MainActor
-final class ObservatoryDetailViewModel: ObservableObject {
+@MainActor @Observable
+final class ObservatoryDetailViewModel {
     let observatory: GeomagObservatory
 
-    @Published var timeRange: ObservatoryTimeRange {
+    var timeRange: ObservatoryTimeRange {
         didSet {
             guard timeRange != oldValue else { return }
             ObservatorySettings.timeRange = timeRange
@@ -20,30 +20,30 @@ final class ObservatoryDetailViewModel: ObservableObject {
     }
 
     /// Every element the latest result reported, in column order (drives the toggles).
-    @Published private(set) var availableElements: [String] = []
+    private(set) var availableElements: [String] = []
     /// Elements the user chose to plot. Empty until the first result seeds a default.
-    @Published var selectedElements: Set<String> = Set(ObservatorySettings.selectedElements) {
+    var selectedElements: Set<String> = Set(ObservatorySettings.selectedElements) {
         didSet {
             guard selectedElements != oldValue, !isApplyingSyncedSettings else { return }
             ObservatorySettings.selectedElements = Array(selectedElements).sorted()
         }
     }
 
-    @Published private(set) var result: GeomagSeriesResult?
-    @Published private(set) var isLoading = false
-    @Published private(set) var errorMessage: String?
-    @Published private(set) var lastUpdated: Date?
+    private(set) var result: GeomagSeriesResult?
+    private(set) var isLoading = false
+    private(set) var errorMessage: String?
+    private(set) var lastUpdated: Date?
     /// True when the most recent fetch attempt failed outright (mirror unreachable).
-    @Published private(set) var lastFetchFailed = false
+    private(set) var lastFetchFailed = false
 
-    private let repository = GeomagRepository.shared
+    @ObservationIgnored private let repository = GeomagRepository.shared
 
     init(observatory: GeomagObservatory) {
         self.observatory = observatory
         self.timeRange = ObservatorySettings.timeRange
     }
 
-    private var isApplyingSyncedSettings = false
+    @ObservationIgnored private var isApplyingSyncedSettings = false
 
     /// Adopt the range and element selection another device just synced into the shared
     /// defaults. The element selection is taken only as far as this observatory reports

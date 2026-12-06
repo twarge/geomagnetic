@@ -6,7 +6,7 @@ import SwiftUI
 /// The detail screen: header readings, a time-range picker, element toggles, and the
 /// interactive plot. Loads exactly the visible window through the repository.
 struct ObservatoryDetailView: View {
-    @StateObject private var model: ObservatoryDetailViewModel
+    @State private var model: ObservatoryDetailViewModel
     @Environment(\.scenePhase) private var scenePhase
     @State private var visibleXRange: ObsPlotRange?
     @State private var visibleYRange: ObsPlotRange?
@@ -22,7 +22,7 @@ struct ObservatoryDetailView: View {
     @State private var previousEvaluatedSpan: Double?
 
     init(observatory: GeomagObservatory) {
-        _model = StateObject(wrappedValue: ObservatoryDetailViewModel(observatory: observatory))
+        _model = State(initialValue: ObservatoryDetailViewModel(observatory: observatory))
         _isFavorite = State(initialValue: ObservatorySettings.isFavorite(observatory.code))
     }
 
@@ -382,7 +382,7 @@ struct ObservatoryDetailView: View {
         autoRangeTask?.cancel()
         guard let visible else { return }
         autoRangeTask = Task { @MainActor in
-            try? await Task.sleep(nanoseconds: 300_000_000)
+            try? await Task.sleep(for: .milliseconds(300))
             guard !Task.isCancelled else { return }
             applyAutoRange(visible: visible)
         }
