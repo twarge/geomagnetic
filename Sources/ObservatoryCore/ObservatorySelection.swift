@@ -44,7 +44,7 @@ public enum ObservatoryTimeRange: String, CaseIterable, Codable, Sendable, Ident
     }
 
     /// Closed date range ending at `now`.
-    public func dateRange(now: Date = Date()) -> ClosedRange<Date> {
+    public func dateRange(now: Date = ObservatoryClock.now) -> ClosedRange<Date> {
         now.addingTimeInterval(-duration)...now
     }
 

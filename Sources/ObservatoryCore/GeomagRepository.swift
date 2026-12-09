@@ -37,7 +37,7 @@ public actor GeomagRepository {
     }
 
     /// "Now", overridable for testing. Production passes the real clock from `series`.
-    private func currentDate(_ now: Date?) -> Date { now ?? Date() }
+    private func currentDate(_ now: Date?) -> Date { now ?? ObservatoryClock.now }
 
     // MARK: - Public API
 

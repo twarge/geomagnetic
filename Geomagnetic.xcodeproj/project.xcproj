@@ -101,6 +101,14 @@
                 "ObservatoryWatchWidgets/compile-sources",
               ],
             }, {
+              "path": "<PROJECT>/Sources/ObservatoryCore/ScreenshotMode.swift",
+              "target-membership": [
+                "Observatory/compile-sources",
+                "ObservatoryWidgets/compile-sources",
+                "ObservatoryWatch/compile-sources",
+                "ObservatoryWatchWidgets/compile-sources",
+              ],
+            }, {
               "path": "<PROJECT>/Sources/ObservatoryCore/SettingsSync.swift",
               "target-membership": [
                 "Observatory/compile-sources",
@@ -231,6 +239,7 @@
             { "path": "<PROJECT>/Sources/Observatory/ObservatoryDetailViewModel.swift", "target-membership": [ "Observatory/compile-sources" ] },
             { "path": "<PROJECT>/Sources/Observatory/ObservatoryListView.swift", "target-membership": [ "Observatory/compile-sources" ] },
             { "path": "<PROJECT>/Sources/Observatory/RootView.swift", "target-membership": [ "Observatory/compile-sources" ] },
+            { "path": "<PROJECT>/Sources/Observatory/ScreenshotWindow.swift", "target-membership": [ "Observatory/compile-sources" ] },
           ],
         }, {
           "kind": "group",
@@ -246,6 +255,7 @@
             { "path": "<PROJECT>/Sources/ObservatoryWatch/ObservatoryWatchApp.swift", "target-membership": [ "ObservatoryWatch/compile-sources" ] },
             { "path": "<PROJECT>/Sources/ObservatoryWatch/WatchObservatoryListView.swift", "target-membership": [ "ObservatoryWatch/compile-sources" ] },
             { "path": "<PROJECT>/Sources/ObservatoryWatch/WatchRootView.swift", "target-membership": [ "ObservatoryWatch/compile-sources" ] },
+            { "path": "<PROJECT>/Sources/ObservatoryWatch/WatchScreenshotFace.swift", "target-membership": [ "ObservatoryWatch/compile-sources" ] },
             { "path": "<PROJECT>/Sources/ObservatoryWatch/WatchViewModel.swift", "target-membership": [ "ObservatoryWatch/compile-sources" ] },
           ],
         }, {
@@ -268,6 +278,15 @@
           ],
         },
         { "path": "<PROJECT>/Resources/App/Assets.xcassets", "target-membership": [ "Observatory/resources" ] },
+        {
+          "kind": "group",
+          "name": "ScreenshotData",
+          "children": [
+            { "path": "<PROJECT>/Resources/ScreenshotData/README.md" },
+            { "path": "<PROJECT>/Resources/ScreenshotData/frd20261010vmin.min", "target-membership": [ "Observatory/resources", "ObservatoryWatch/resources" ] },
+            { "path": "<PROJECT>/Resources/ScreenshotData/frd20261011vmin.min", "target-membership": [ "Observatory/resources", "ObservatoryWatch/resources" ] },
+          ],
+        },
         { "path": "<PROJECT>/Resources/App/Observatory-Info.plist" },
         { "path": "<PROJECT>/Resources/App/Observatory.entitlements" },
         { "path": "<PROJECT>/Resources/Widgets/ObservatoryWidgets-Info.plist" },

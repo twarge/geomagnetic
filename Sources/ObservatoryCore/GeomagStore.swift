@@ -47,7 +47,7 @@ public struct GeomagStore: Sendable {
 
     /// Age-prune one station (drop days beyond the retention age), then re-apply the global
     /// byte budget. Filenames are yyyy-MM-dd, so lexicographic order is chronological.
-    public func prune(code: String, now: Date = Date()) {
+    public func prune(code: String, now: Date = ObservatoryClock.now) {
         let fm = FileManager.default
         let dir = directory(for: code)
         if let names = try? fm.contentsOfDirectory(atPath: dir.path) {
@@ -60,7 +60,7 @@ public struct GeomagStore: Sendable {
     }
 
     /// Retention sweep across every cached station (run once at startup).
-    public func pruneAll(now: Date = Date()) {
+    public func pruneAll(now: Date = ObservatoryClock.now) {
         guard let codes = try? FileManager.default.contentsOfDirectory(atPath: root.path) else { return }
         for code in codes where !code.hasPrefix(".") {
             let dir = directory(for: code)

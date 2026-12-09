@@ -115,7 +115,7 @@ enum GeomagWidgetData {
                          maxPoints: Int = 80,
                          preferredElement: String? = nil,
                          lookback: Double = 0,
-                         now: Date = Date()) async -> GeomagWidgetSnapshot {
+                         now: Date = ObservatoryClock.now) async -> GeomagWidgetSnapshot {
         let observatory = Observatories.observatory(code: code) ?? Observatories.default
         let window = range.dateRange(now: now)
         let lookback = max(0, lookback)
@@ -200,7 +200,7 @@ enum GeomagWidgetData {
             staleCause: staleCause)
     }
 
-    private static func demoSeries(range: ObservatoryTimeRange, now: Date = Date()) -> ObsLineSeries {
+    private static func demoSeries(range: ObservatoryTimeRange, now: Date = ObservatoryClock.now) -> ObsLineSeries {
         let end = now.timeIntervalSince1970
         let start = end - range.duration
         let count = 80

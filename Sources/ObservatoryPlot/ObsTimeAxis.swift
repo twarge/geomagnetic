@@ -190,7 +190,11 @@ enum ObsTimeAxis {
 
     private static func anchorLabel(style: LabelStyle, range: ObsPlotRange,
                                     calendar: Calendar, timeZone: TimeZone) -> String? {
-        let suffix = timeZone.identifier == "GMT" || timeZone.secondsFromGMT() == 0 ? "UTC" : timeZone.abbreviation() ?? ""
+        // The zone's name at the plotted dates (EDT for a summer window viewed in winter),
+        // not today's.
+        let anchor = Date(timeIntervalSince1970: range.minimum)
+        let suffix = timeZone.identifier == "GMT" || timeZone.secondsFromGMT(for: anchor) == 0
+            ? "UTC" : timeZone.abbreviation(for: anchor) ?? ""
         switch style {
         case .secs, .time:
             // Intraday ticks: anchor to the start date.

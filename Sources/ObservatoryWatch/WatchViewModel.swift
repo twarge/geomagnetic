@@ -15,7 +15,7 @@ final class WatchViewModel {
     /// Why the data is old, when it is: mirror unreachable vs. the source being behind.
     var dataStatusMessage: String? {
         guard let result, let newest = result.newestSampleDate else { return nil }
-        guard Date().timeIntervalSince(newest) > GeomagWidgetData.staleAfterSeconds else { return nil }
+        guard ObservatoryClock.now.timeIntervalSince(newest) > GeomagWidgetData.staleAfterSeconds else { return nil }
         let since = newest.formatted(date: .omitted, time: .shortened)
         if lastFetchFailed {
             return "Mirror unreachable — data through \(since)."

@@ -28,7 +28,11 @@ struct GeomagWidgetView: View {
     var scrollbackSeconds: Double = 0
     var displayWindowEnd: Double? = nil
     var displayValue: Double? = nil
-    @Environment(\.widgetFamily) private var family
+    /// Draws as this family instead of the one WidgetKit reports, for a host that is not
+    /// WidgetKit: the watch app's screenshot face (WatchScreenshotFace) draws complications.
+    var familyOverride: WidgetFamily? = nil
+    @Environment(\.widgetFamily) private var environmentFamily
+    private var family: WidgetFamily { familyOverride ?? environmentFamily }
     @Environment(\.widgetContentMargins) private var contentMargins
 
     /// The reading shown in headers and value faces — the previous refresh's reading on

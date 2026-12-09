@@ -9,6 +9,8 @@ import SwiftUI
 @main
 struct ObservatoryApp: App {
     init() {
+        // Launched by Scripts/screenshots.sh: fixture data, a frozen clock (no-op otherwise).
+        ScreenshotMode.start()
         // Selections follow the user between devices; pulled values reach the widgets too.
         SettingsSync.shared.start { ObsWidgetRefresh.requestReload() }
     }
@@ -16,6 +18,7 @@ struct ObservatoryApp: App {
     var body: some Scene {
         WindowGroup(id: "main") {
             RootView()
+                .screenshotWindow()
         }
         #if os(macOS)
         .defaultSize(width: 1_080, height: 720)

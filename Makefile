@@ -10,7 +10,7 @@ WATCH_SIM ?= Apple Watch Series 12 (46mm)
 VISION_SIM ?= Apple Vision Pro
 PROJECT := Geomagnetic.xcodeproj
 
-.PHONY: all macos ios visionos watchos help
+.PHONY: all macos ios visionos watchos screenshots help
 
 all: macos ios visionos watchos ## Build every platform
 
@@ -30,5 +30,8 @@ watchos: ## Build the watch app for the simulator
 	xcodebuild -project $(PROJECT) -scheme ObservatoryWatch \
 	  -destination 'platform=watchOS Simulator,name=$(WATCH_SIM)' build
 
+screenshots: ## Regenerate docs/screenshots (simulators, then the Mac; needs the screen unlocked)
+	Scripts/screenshots.sh --install
+
 help: ## List targets
-	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-10s %s\n", $$1, $$2}'
+	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-12s %s\n", $$1, $$2}'

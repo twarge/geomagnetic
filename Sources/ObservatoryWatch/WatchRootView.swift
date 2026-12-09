@@ -8,6 +8,14 @@ struct WatchRootView: View {
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
+        if ScreenshotMode.string("ScreenshotView") == "complications" {
+            WatchScreenshotFace()
+        } else {
+            app
+        }
+    }
+
+    private var app: some View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 4) {

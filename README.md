@@ -1,167 +1,77 @@
-# Observatory
+# Geomagnetic
 
-Observatory is a cross-platform Apple app (iOS, iPadOS, macOS, visionOS, watchOS) for viewing
-[INTERMAGNET](https://intermagnet.org) geomagnetic observatory data. It fetches one-minute
-field measurements from the Edinburgh Geomagnetic Information Node (GIN), caches them, and
-plots them with an interactive, zoomable time-series chart. It ships with home-screen and
-lock-screen **widgets**, a **watchOS app**, and watch **complications**.
-
-The plotting engine (Canvas line renderer, pan/zoom/drag-zoom interaction, nice-number and
-time axes) is reused from the [HiDeF](../hidef) HDF5 viewer; all of the HDF5 machinery has
-been removed and replaced with an INTERMAGNET data layer.
-
-<p>
-  <img src="Resources/Screenshots/ios-detail.png" width="260" alt="iOS detail">
+<p style="text-align:center;">
+  <a href="https://apps.apple.com/us/app/geomagnetic-observatory/id6783194320?mt=12">
+    <img class="appstore-badge" alt="Download Geomagnetic on the App Store" src="https://twarge.com/img/app-store-badge.svg">
+  </a>
 </p>
 
-## What it does
+Geomagnetic plots live data from the world's magnetic observatories on Apple devices. Pick a station and monitor Earth's magnetic field: both its total intensity and vector components. It downloads only the slice of data you are looking at, and only the minutes it doesn't already have, so it stays quick and keeps working offline once data is cached. It is free and open source, and draws on the [INTERMAGNET](https://intermagnet.org) network of observatories.
 
-- **Browse observatories** — a searchable directory of INTERMAGNET stations with favorites.
-- **Plot the field** — X/Y/Z/H/D/F/G components on an interactive time axis shown in your
-  local time zone (the data itself is UTC). Pinch or
-  drag to zoom, double-tap to reset, pan with two fingers / scroll.
-- **Pick a window** — 3H / 6H / 1D / 3D / 1W / 1M, each fetched on demand.
-- **Spot storms** — sections where the field changes by ≥50 nT within 30 minutes are flagged
-  on the compact charts and labelled *Moderate* (50–100 nT), *Intense* (100–250 nT), or
-  *Super* (>250 nT), highlighted yellow/orange/red. Detection runs on full-resolution
-  minute data ([`StormDetector`](Sources/ObservatoryCore/StormDetector.swift)).
-- **Glance** — a set of widgets and complications for the observatory you last viewed, all
-  driven by one shared, cache-first timeline provider:
-  - **Widgets** (iOS/macOS): *Field Reading* (value + sparkline; also lock-screen
-    rectangular/circular/inline), *Field Chart* (sparkline-dominant), and *All Components*
-    (current X/Y/Z/F grid, medium/large).
-  - **Complications** (watch): *Field Reading* (circular / inline / corner) and *Field
-    Chart* (rectangular — the full app chart style: hour grid, deviation axis, dot, dashed
-    reference line, and storm bands).
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/Geomagnetic-macOS-dark.avif">
+  <img src="docs/screenshots/Geomagnetic-macOS.avif" alt="Geomagnetic on macOS">
+</picture>
 
-  Surfaces lead with **F** (total field), falling back through H/X/… for observatories that
-  don't report it.
+## Charts
 
-## Fetching & caching strategy
+Each magnetic element gets a chart styled after the Health app's heart-rate view: faint hourly gridlines, the latest reading spelled out along the top with the station in your accent color, and a dot with a dashed reference line at the most recent point. The vertical scale reads as deviation from that line — nanoTesla above and below — so a calm field stays flat and an active one is obvious at a glance. The total field F leads, with the X, Y, and Z components below.
 
-The two hard requirements — *only fetch data that matches the view* and *only fetch data
-that is new* — are met by treating the **UTC day** as the unit of work and caching:
+## Storms
 
-- A view is `(observatory, time window)`. The repository asks for exactly the UTC days that
-  window spans — nothing more.
-- Each day is cached on disk (one binary-plist file per `observatory/yyyy-mm-dd`) in the
-  shared App Group container, so the app, widgets, and watch all read the same cache.
-- A day strictly **before today is immutable** once cached and is never re-fetched. Today
-  (and any not-yet-finalized recent day) is re-fetched only after a short staleness window,
-  so panning and zooming within the loaded range costs nothing.
-- Missing days are coalesced into contiguous runs and fetched with a **single GIN request**
-  each (`dataDuration`), then split back into per-day cache entries.
-- Data is decimated with a **min/max envelope** to the plot's point budget, which preserves
-  storm spikes that averaging would smooth away.
+Geomagnetic watches for rapid swings in the field and labels them by severity. A change of 50 to 100 nT within any 30-minute window is a moderate storm, 100 to 250 nT an intense storm, and more than 250 nT a super storm. The fast-changing stretch is shaded in a warning color and labelled right on the chart.
 
-See [`GeomagRepository`](Sources/ObservatoryCore/GeomagRepository.swift).
+## Only new data
 
-## Data source
+Observatory data arrives a minute at a time, all day, every day. Geomagnetic fetches only the window you are viewing, and within it only the minutes it is missing, caching everything it downloads a day at a time. Re-opening the app or hitting reload pulls just the newest points since your last look — past days are fetched once and kept, while today refreshes as fresh readings publish. When the network is away, the cache keeps the charts on screen. A Cloudflare mirror keeps the data requested from the upstream source to a minimum.
 
-By default the app talks to the **Observatory mirror** — a Cloudflare Worker (the
-`observatory-worker` repo) that caches INTERMAGNET data and rate-limits upstream access so
-the whole app fleet never hammers the GIN directly. The mirror is a drop-in: it accepts the
-same `GetData` request and returns identical IAGA-2002 text, so the parser/cache/decimation
-below are unchanged. Set the `OBSERVATORY_BASE_URL` environment variable (in the Xcode
-scheme) to bypass it and hit the GIN — or a local `wrangler dev` — directly. See
-[`GINClient`](Sources/ObservatoryCore/GINClient.swift).
+## Observatories
 
-The underlying request mirrors the official INTERMAGNET `download.py` reference, e.g.:
+Choose your station from dozens of INTERMAGNET observatories around the world. Your pick is remembered everywhere — the app, its widgets, and the watch all follow the same observatory.
 
-```
-https://imag-data.bgs.ac.uk/GIN_V1/GINServices?Request=GetData&format=IAGA2002
-  &observatoryIagaCode=FRD&samplesPerDay=1440&orientation=Native
-  &publicationState=adj-or-rep&recordTermination=UNIX
-  &dataStartDate=2026-06-21&dataDuration=1
-```
+## iPad
 
-`publicationState=adj-or-rep` returns the best available data (definitive → adjusted →
-reported → provisional), so recent days — including today — are covered. Responses are
-[IAGA-2002](Sources/ObservatoryCore/IAGA2002Parser.swift) text; `99999`/`88888` sentinels
-become gaps.
+The same charts run on iPad, filling the screen.
 
-Per the INTERMAGNET license, geomagnetic data is for non-commercial use; acknowledge the
-operators and INTERMAGNET when publishing. See https://intermagnet.org.
+![Geomagnetic on iPad](docs/screenshots/Geomagnetic-iPad.avif)
 
-## Project layout
+<div style="max-width:24em; margin:1.5em auto;">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/Geomagnetic-iPad-tall-dark.avif">
+    <img src="docs/screenshots/Geomagnetic-iPad-tall.avif" alt="Geomagnetic on iPad held in portrait orientation">
+  </picture>
+</div>
 
-```
-Sources/
-  ObservatoryCore/        Shared data layer (no UI)
-    IAGA2002Parser, GINClient, GeomagStore (cache), GeomagRepository (fetch-only-missing),
-    models, observatory directory, shared selection state, UTC date math
-  ObservatoryPlot/        Shared plotting (ported from HiDeF) + widget rendering
-    ObsLinePlotView (interactive), ObsSparkline, time/numeric axes, GeomagWidgetView
-  Observatory/            iOS + macOS app
-  ObservatoryWidgets/     iOS + macOS WidgetKit extension
-  ObservatoryWatch/       watchOS app
-  ObservatoryWatchWidgets/ watchOS complications (WidgetKit)
-Resources/                Entitlements, extension Info.plists, asset catalogs,
-                          AppIcon.icon (the layered app icon, shared with the watch app)
-Scripts/make-app-icon.py  Regenerates AppIcon.icon when the icon design changes
-Makefile                  All-platform build sweep (make / make macos / ios / watchos)
-```
+## iPhone
 
-All targets compile `ObservatoryCore` + `ObservatoryPlot` directly (no embedded framework).
+It fits on iPhone, too, with the field charts stacked edge to edge. Lock Screen and Home Screen widgets keep the latest reading and a small chart a glance away.
 
-## Building
+<div style="max-width:20em; margin:1.5em auto;">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/Geomagnetic-iPhone-dark.avif">
+    <img src="docs/screenshots/Geomagnetic-iPhone.avif" alt="Geomagnetic on iPhone showing the field charts">
+  </picture>
+</div>
 
-Requires Xcode 27 and runs on iOS, iPadOS, macOS, visionOS and watchOS **27.0** or later.
-All targets compile in the Swift 6 language mode.
+## Apple Watch
 
-`Geomagnetic.xcodeproj` is the source of truth, managed in Xcode. Open it and run the
-**Observatory** or **ObservatoryWatch** scheme; there are no external dependencies, and the
-embedded targets (widgets, the watch companion) build automatically.
+Geomagnetic runs on Apple Watch as a standalone app — your observatory's field on your wrist. Its complications put the latest reading or a live trace of the field right on the watch face, from a compact circular dial to a full rectangular chart with storm highlights, plus a curved corner readout.
 
-When adding a new Swift file, tick its Target Membership for **all four targets** — the
-shared `ObservatoryCore`/`ObservatoryPlot` sources compile into every target rather than
-being linked as a framework.
+<div style="display:flex; flex-wrap:wrap; gap:1em; justify-content:center; align-items:flex-start; margin:1.5em 0;">
+  <figure style="flex:1 1 10em; max-width:13em; margin:0;">
+    <img src="docs/screenshots/Geomagnetic-watchOS.avif" alt="The Geomagnetic app on Apple Watch">
+    <figcaption style="text-align:center;">App</figcaption>
+  </figure>
+  <figure style="flex:1 1 10em; max-width:13em; margin:0;">
+    <img src="docs/screenshots/Geomagnetic-watchOS-complications.avif" alt="Geomagnetic complications on a watch face">
+    <figcaption style="text-align:center;">Complications</figcaption>
+  </figure>
+  <figure style="flex:1 1 10em; max-width:13em; margin:0;">
+    <img src="docs/screenshots/Geomagnetic-watchOS-corner.avif" alt="The Geomagnetic corner complication on a watch face">
+    <figcaption style="text-align:center;">Corner</figcaption>
+  </figure>
+</div>
 
-To build every platform from the command line (identical to Xcode's Build):
+## Support
 
-```sh
-make                                      # macOS, iOS, visionOS and watchOS simulators
-```
-
-Command line, single platform:
-
-```sh
-xcodebuild -project Geomagnetic.xcodeproj -scheme Observatory \
-  -destination 'platform=macOS' build
-xcodebuild -project Geomagnetic.xcodeproj -scheme Observatory \
-  -destination 'platform=iOS Simulator,name=iPhone 18 Pro' build
-xcodebuild -project Geomagnetic.xcodeproj -scheme ObservatoryWatch \
-  -destination 'platform=watchOS Simulator,name=Apple Watch Series 12 (46mm)' build
-```
-
-### Signing & App Group
-
-To run on device (and for widgets/watch to share the cache with the app), set your
-`DEVELOPMENT_TEAM` and provision the App Group `group.com.twarge.observatory` on every
-target. Without a working App Group the app still runs — each process just falls back to its
-own Application Support directory instead of the shared cache.
-
-The favorites list and the selected observatory, elements, and time range also sync
-between the user's devices through the iCloud key-value store
-([`SettingsSync`](Sources/ObservatoryCore/SettingsSync.swift)). That needs the iCloud
-capability with **Key-value storage** on the Observatory and ObservatoryWatch app IDs (both
-use the store `$(TeamIdentifierPrefix)com.twarge.observatory`); without it, or signed out of
-iCloud, the settings simply stay on the device.
-
-Targets / bundle IDs:
-
-| Target | Platforms | Bundle ID |
-| --- | --- | --- |
-| Observatory | iOS, macOS | `com.twarge.observatory` |
-| ObservatoryWidgets | iOS, macOS | `com.twarge.observatory.widgets` |
-| ObservatoryWatch | watchOS | `com.twarge.observatory.watch` |
-| ObservatoryWatchWidgets | watchOS | `com.twarge.observatory.watch.widgets` |
-
-The watch app is standalone. To distribute it inside the iOS app on the App Store, add an
-"Embed Watch Content" copy-files phase from the iOS app to the watch app and set the watch
-app's `WKCompanionAppBundleIdentifier`.
-
-## License
-
-Apache-2.0. Derived in part from HiDeF (© Twarge LLC). Geomagnetic data © the respective
-observatory operators / INTERMAGNET.
+Please discuss and register issues on [GitHub](https://github.com/twarge/geomagnetic/issues). To build Geomagnetic or work on it, see [docs/development.md](https://github.com/twarge/geomagnetic/blob/main/docs/development.md).

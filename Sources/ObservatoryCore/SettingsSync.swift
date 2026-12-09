@@ -45,7 +45,8 @@ public final class SettingsSync {
     /// `onPull` runs after another device's values have been applied (before
     /// `didPullNotification` is posted) — the place to reload widget timelines.
     public func start(onPull: (@MainActor () -> Void)? = nil) {
-        guard observers.isEmpty else { return }
+        // Screenshot mode never reads or writes the user's iCloud store.
+        guard observers.isEmpty, !ScreenshotMode.isOn else { return }
         self.onPull = onPull
         observers.append(NotificationCenter.default.addObserver(
             forName: NSUbiquitousKeyValueStore.didChangeExternallyNotification,

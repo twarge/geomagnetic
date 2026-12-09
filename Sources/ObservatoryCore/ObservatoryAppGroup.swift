@@ -18,12 +18,14 @@ public enum ObservatoryAppGroup {
     /// happens for unsigned local/CI builds. The app still works; the processes just
     /// don't share state in that degraded mode.
     public static var defaults: UserDefaults {
-        UserDefaults(suiteName: identifier) ?? .standard
+        // Screenshot mode keeps its selections apart, in a suite reset at every launch.
+        UserDefaults(suiteName: ScreenshotMode.isOn ? ScreenshotMode.defaultsSuite : identifier) ?? .standard
     }
 
     /// Root directory for all cached data, shared across processes when the App Group
     /// container is available.
     public static var containerURL: URL {
+        if ScreenshotMode.isOn { return ScreenshotMode.containerURL }
         let fileManager = FileManager.default
         if let url = fileManager.containerURL(forSecurityApplicationGroupIdentifier: identifier) {
             return url

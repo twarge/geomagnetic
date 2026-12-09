@@ -61,7 +61,7 @@ final class ObservatoryDetailViewModel {
 
     /// Load the current window. Fetches all reported elements (they all arrive in one
     /// file, so this costs no extra network) and filters for display locally.
-    func load(force: Bool = false, now: Date = Date()) async {
+    func load(force: Bool = false, now: Date = ObservatoryClock.now) async {
         isLoading = true
         errorMessage = nil
         let range = timeRange.dateRange(now: now)
@@ -98,7 +98,7 @@ final class ObservatoryDetailViewModel {
     /// error when it reported one). nil while data is fresh.
     var dataStatusMessage: String? {
         guard let result, let newest = result.newestSampleDate else { return nil }
-        guard Date().timeIntervalSince(newest) > GeomagWidgetData.staleAfterSeconds else { return nil }
+        guard ObservatoryClock.now.timeIntervalSince(newest) > GeomagWidgetData.staleAfterSeconds else { return nil }
         let since = newest.formatted(date: .omitted, time: .shortened)
         if lastFetchFailed {
             return "Data mirror unreachable — showing data through \(since)."
@@ -150,7 +150,7 @@ final class ObservatoryDetailViewModel {
     /// successful fetch — so when the network is away the stretch between the end of the
     /// data record and "now" is part of the domain and renders as the no-data hatch.
     var fullXRange: ObsPlotRange? {
-        let range = timeRange.dateRange(now: Date())
+        let range = timeRange.dateRange(now: ObservatoryClock.now)
         return ObsPlotRange(minimum: range.lowerBound.timeIntervalSince1970,
                             maximum: range.upperBound.timeIntervalSince1970)
     }
