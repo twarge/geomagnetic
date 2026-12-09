@@ -6,7 +6,7 @@
   </a>
 </p>
 
-Geomagnetic plots live data from the world's magnetic observatories on Apple devices. Pick a station and monitor Earth's magnetic field: both its total intensity and vector components. It downloads only the slice of data you are looking at, and only the minutes it doesn't already have, so it stays quick and keeps working offline once data is cached. It is free and open source, and draws on the [INTERMAGNET](https://intermagnet.org) network of observatories.
+Geomagnetic plots Earth's magnetic field, minute by minute, from about 60 observatories of the [INTERMAGNET](https://intermagnet.org) network: the total field and its components. It runs on Mac, iPad, iPhone, Apple Watch and Apple Vision Pro, needs version 27 of their systems, and is free and open source.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/Geomagnetic-macOS-dark.avif">
@@ -15,47 +15,45 @@ Geomagnetic plots live data from the world's magnetic observatories on Apple dev
 
 ## Charts
 
-Each magnetic element gets a chart styled after the Health app's heart-rate view: faint hourly gridlines, the latest reading spelled out along the top with the station in your accent color, and a dot with a dashed reference line at the most recent point. The vertical scale reads as deviation from that line — nanoTesla above and below — so a calm field stays flat and an active one is obvious at a glance. The total field F leads, with the X, Y, and Z components below.
+Pick a component (X, Y, Z, F, or whichever the station reports) and a window from three hours to a month. Pinch, drag or scroll to zoom and pan; zoom out past the window and it steps up to a longer one. Times are in your time zone. The Share menu sends the visible chart as an image, its minute data as CSV, or both.
 
 ## Storms
 
-Geomagnetic watches for rapid swings in the field and labels them by severity. A change of 50 to 100 nT within any 30-minute window is a moderate storm, 100 to 250 nT an intense storm, and more than 250 nT a super storm. The fast-changing stretch is shaded in a warning color and labelled right on the chart.
+A swing of 50 nT or more within 30 minutes is a storm: moderate up to 100 nT, intense up to 250 nT, super beyond. The chart complication and the Lock Screen chart widget then show a warning triangle in yellow, orange or red.
 
-## Only new data
+## Data
 
-Observatory data arrives a minute at a time, all day, every day. Geomagnetic fetches only the window you are viewing, and within it only the minutes it is missing, caching everything it downloads a day at a time. Re-opening the app or hitting reload pulls just the newest points since your last look — past days are fetched once and kept, while today refreshes as fresh readings publish. When the network is away, the cache keeps the charts on screen. A Cloudflare mirror keeps the data requested from the upstream source to a minimum.
+Geomagnetic downloads only the window on screen, and only the minutes it doesn't have yet. Past days are kept once fetched; today refreshes as readings arrive; cached data stays on screen offline. The data comes from INTERMAGNET's Geomagnetic Information Node at the British Geological Survey, through a mirror on Cloudflare that keeps upstream requests to a minimum. It is for non-commercial use (CC BY-NC 4.0), and the app credits each observatory's operator.
 
 ## Observatories
 
-Choose your station from dozens of INTERMAGNET observatories around the world. Your pick is remembered everywhere — the app, its widgets, and the watch all follow the same observatory.
+Search the observatories by code, name or country, and star favorites to keep them at the top. Favorites and your choice of station, component and window follow you to your other devices through iCloud.
 
-## iPad
+## iPad and iPhone
 
-The same charts run on iPad, filling the screen.
-
-![Geomagnetic on iPad](docs/screenshots/Geomagnetic-iPad.avif)
+On iPad the station list sits beside the chart. On iPad and Mac, ⌘N opens another window.
 
 <div style="max-width:24em; margin:1.5em auto;">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/Geomagnetic-iPad-tall-dark.avif">
-    <img src="docs/screenshots/Geomagnetic-iPad-tall.avif" alt="Geomagnetic on iPad held in portrait orientation">
+    <img src="docs/screenshots/Geomagnetic-iPad-tall.avif" alt="Geomagnetic on iPad: the station list beside the chart">
   </picture>
 </div>
-
-## iPhone
-
-It fits on iPhone, too, with the field charts stacked edge to edge. Lock Screen and Home Screen widgets keep the latest reading and a small chart a glance away.
 
 <div style="max-width:20em; margin:1.5em auto;">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/Geomagnetic-iPhone-dark.avif">
-    <img src="docs/screenshots/Geomagnetic-iPhone.avif" alt="Geomagnetic on iPhone showing the field charts">
+    <img src="docs/screenshots/Geomagnetic-iPhone.avif" alt="Geomagnetic on iPhone showing the field chart">
   </picture>
 </div>
 
+## Widgets and Siri
+
+Widgets on the Home Screen, the Lock Screen and the Mac desktop show the latest reading, a chart, or every component with its hourly trend. Each follows the app's station, component and window, or shows ones you pick, and its chart glides to new data as it refreshes. Ask Siri "What's the magnetic field in Geomagnetic?", or use Get Magnetic Field in Shortcuts.
+
 ## Apple Watch
 
-Geomagnetic runs on Apple Watch as a standalone app — your observatory's field on your wrist. Its complications put the latest reading or a live trace of the field right on the watch face, from a compact circular dial to a full rectangular chart with storm highlights, plus a curved corner readout.
+The watch app works on its own. It charts each component in the style of the Health app's heart rate: the latest reading on top, hourly gridlines, and a scale that reads as the change from that reading. Complications show the reading (circular, inline, or a corner with a six-hour trace), its rate of change in nT per hour, or the chart.
 
 <div style="display:flex; flex-wrap:wrap; gap:1em; justify-content:center; align-items:flex-start; margin:1.5em 0;">
   <figure style="flex:1 1 10em; max-width:13em; margin:0;">

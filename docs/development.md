@@ -182,9 +182,8 @@ every web request is answered from the files in
 empty at each launch, and iCloud sync stays off, so every run shows the same thing. The
 watch app draws the complications shot itself
 ([`WatchScreenshotFace`](../Sources/ObservatoryWatch/WatchScreenshotFace.swift)), since
-nothing can put complications on a watch face from a script. `Geomagnetic-iPad.avif`
-(landscape) and `Geomagnetic-watchOS-corner.avif` are still made by hand; the script's
-header says why.
+nothing can put complications on a watch face from a script. `Geomagnetic-watchOS-corner.avif`
+is still made by hand; the script's header says why.
 
 ## License
 

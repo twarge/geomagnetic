@@ -22,16 +22,11 @@
 # on a plain modular face, since nothing puts complications on a real watch
 # face headlessly.
 #
-# Two images in docs/screenshots are still made by hand, and have no dark
-# version; they are the ones the website had:
-#   - Geomagnetic-iPad is in landscape, and nothing turns a simulator without
-#     a window in Xcode 27 (simctl cannot, and iPadOS ignores an app's own
-#     request). kit_frame already frames a landscape capture, for when
-#     something can.
-#   - Geomagnetic-watchOS-corner is the corner complication on an analog
-#     face. watchOS draws a corner complication's curved reading itself, so
-#     the app cannot draw it as the face does, and no face can be set up
-#     headlessly. The image predates the corner's six-hour sparkline.
+# One image in docs/screenshots is still made by hand, with no dark version:
+# Geomagnetic-watchOS-corner, the corner complication on an analog face, as
+# the website had it. watchOS draws a corner complication's curved reading
+# itself, so the app cannot draw it as the face does, and no face can be set
+# up headlessly. The image predates the corner's six-hour sparkline.
 #
 # The Mac's screen has to be unlocked for the Mac shots; the script stops
 # with a message if it is not.
