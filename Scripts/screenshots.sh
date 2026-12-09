@@ -51,7 +51,9 @@ MAC_WINDOW=1080x720                       # the app's default window size, in po
 # The moment every shot shows: the last minute in Resources/ScreenshotData.
 NOW=2026-10-10T21:41:00-04:00
 ZONE=America/New_York
-# The same, for the simulators' status bars (an iPad shows the date too).
+# The same, for the simulators' status bars (an iPad shows the date too). It
+# replaces the kit's 9:41 AM on Tuesday 9 January, so the iPad's status bar
+# agrees with the app's own clock and chart, which end at this minute.
 # simctl takes only this spelling: fractional seconds, and the zone with a colon.
 STATUS_TIME=2026-10-10T21:41:00.000-04:00
 
