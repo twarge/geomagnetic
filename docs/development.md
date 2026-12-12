@@ -23,7 +23,10 @@ The app's page, with its screenshots, is [README.md](../README.md).
 - **Spot storms** — sections where the field changes by ≥50 nT within 30 minutes are flagged
   on the compact charts and labelled *Moderate* (50–100 nT), *Intense* (100–250 nT), or
   *Super* (>250 nT), highlighted yellow/orange/red. Detection runs on full-resolution
-  minute data ([`StormDetector`](../Sources/ObservatoryCore/StormDetector.swift)).
+  minute data ([`StormDetector`](../Sources/ObservatoryCore/StormDetector.swift)). While
+  the app is open on iPhone or Apple Watch, a refresh that shows a storm beginning, or
+  rising a category, plays a haptic
+  ([`StormOnsetFeedback`](../Sources/ObservatoryCore/StormOnset.swift)).
 - **Glance** — a set of widgets and complications for the observatory you last viewed, all
   driven by one shared, cache-first timeline provider:
   - **Widgets** (iOS/macOS): *Field Reading* (value + sparkline; also lock-screen

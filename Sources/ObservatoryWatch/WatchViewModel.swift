@@ -12,6 +12,11 @@ final class WatchViewModel {
     private(set) var errorMessage: String?
     private(set) var lastFetchFailed = false
 
+    /// The latest storm a refresh showed beginning or strengthening while the app was open;
+    /// the view plays a haptic as it changes. nil until there has been one.
+    var stormAlert: StormAlert? { stormFeedback.alert }
+    private var stormFeedback = StormOnsetFeedback()
+
     /// Why the data is old, when it is: mirror unreachable vs. the source being behind.
     var dataStatusMessage: String? {
         guard let result, let newest = result.newestSampleDate else { return nil }
@@ -71,10 +76,14 @@ final class WatchViewModel {
             if !cached.isEmpty { result = cached }
         }
         do {
-            result = try await GeomagRepository.shared.series(
+            let fetched = try await GeomagRepository.shared.series(
                 code: code, from: window.lowerBound, to: window.upperBound,
                 maxPoints: 360, forceRefresh: force)
+            result = fetched
             lastFetchFailed = false
+            // Only what the fetch returns counts as a refresh: the cached data shown first,
+            // above, may be hours old, and a storm found against it would be no news.
+            stormFeedback.refreshed(to: StormState(fetched))
             // Fresh data is now in the shared cache — have the complications pick it up
             // right away rather than waiting out their scheduled refresh.
             ObsWidgetRefresh.requestReload()
@@ -83,6 +92,13 @@ final class WatchViewModel {
             lastFetchFailed = true
         }
         isLoading = false
+    }
+
+    /// The app is leaving the screen, or coming back to it. A storm that begins meanwhile
+    /// is already under way on its return, so the next refresh is taken as a first one and
+    /// plays no haptic.
+    func restartStormFeedback() {
+        stormFeedback.forget()
     }
 
     func select(_ newCode: String) {

@@ -36,6 +36,11 @@ final class ObservatoryDetailViewModel {
     /// True when the most recent fetch attempt failed outright (mirror unreachable).
     private(set) var lastFetchFailed = false
 
+    /// The latest storm a refresh showed beginning or strengthening while the app was open;
+    /// the view plays a haptic as it changes. nil until there has been one.
+    var stormAlert: StormAlert? { stormFeedback.alert }
+    private var stormFeedback = StormOnsetFeedback()
+
     @ObservationIgnored private let repository = GeomagRepository.shared
 
     init(observatory: GeomagObservatory) {
@@ -86,11 +91,21 @@ final class ObservatoryDetailViewModel {
             reconcileSelection()
             lastUpdated = now
             lastFetchFailed = false
+            // Only what the fetch returns counts as a refresh: the cached data shown first,
+            // above, may be hours old, and a storm found against it would be no news.
+            stormFeedback.refreshed(to: StormState(result))
         } catch {
             errorMessage = (error as? LocalizedError)?.errorDescription ?? error.localizedDescription
             lastFetchFailed = true
         }
         isLoading = false
+    }
+
+    /// The app is leaving the screen, or coming back to it. A storm that begins meanwhile
+    /// is already under way on its return, so the next refresh is taken as a first one and
+    /// plays no haptic.
+    func restartStormFeedback() {
+        stormFeedback.forget()
     }
 
     /// When the newest data is old, says *why*: the mirror couldn't be reached, or the

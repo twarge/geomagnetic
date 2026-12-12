@@ -19,7 +19,7 @@ Pick a component (X, Y, Z, F, or whichever the station reports) and a window fro
 
 ## Storms
 
-A swing of 50 nT or more within 30 minutes is a storm: moderate up to 100 nT, intense up to 250 nT, super beyond. The chart complication and the Lock Screen chart widget then show a warning triangle in yellow, orange or red.
+A swing of 50 nT or more within 30 minutes is a storm: moderate up to 100 nT, intense up to 250 nT, super beyond. The chart complication and the Lock Screen chart widget then show a warning triangle in yellow, orange or red. With the app open on Apple Watch or iPhone, you feel a tap when a storm begins or grows into the next category.
 
 ## Data
 

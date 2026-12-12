@@ -125,6 +125,14 @@
                 "ObservatoryWatchWidgets/compile-sources",
               ],
             }, {
+              "path": "<PROJECT>/Sources/ObservatoryCore/StormOnset.swift",
+              "target-membership": [
+                "Observatory/compile-sources",
+                "ObservatoryWidgets/compile-sources",
+                "ObservatoryWatch/compile-sources",
+                "ObservatoryWatchWidgets/compile-sources",
+              ],
+            }, {
               "path": "<PROJECT>/Sources/ObservatoryCore/UTCDate.swift",
               "target-membership": [
                 "Observatory/compile-sources",
@@ -204,6 +212,14 @@
               ],
             }, {
               "path": "<PROJECT>/Sources/ObservatoryPlot/ObsSparkline.swift",
+              "target-membership": [
+                "Observatory/compile-sources",
+                "ObservatoryWidgets/compile-sources",
+                "ObservatoryWatch/compile-sources",
+                "ObservatoryWatchWidgets/compile-sources",
+              ],
+            }, {
+              "path": "<PROJECT>/Sources/ObservatoryPlot/ObsStormFeedback.swift",
               "target-membership": [
                 "Observatory/compile-sources",
                 "ObservatoryWidgets/compile-sources",

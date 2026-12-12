@@ -99,11 +99,19 @@ struct ObservatoryDetailView: View {
         // Returning to the foreground fetches immediately — the periodic loop above is
         // suspended while backgrounded, so without this the view showed stale data until
         // the next tick or a manual refresh.
-        .onChange(of: scenePhase) { _, phase in
+        .onChange(of: scenePhase) { oldPhase, phase in
+            // Going to the background and coming back from it both start the storm haptic
+            // afresh, so neither a fetch that lands on the way out nor the one below plays
+            // for a storm that began while the app was away.
+            if phase == .background || oldPhase == .background {
+                model.restartStormFeedback()
+            }
             if phase == .active {
                 Task { await model.load() }
             }
         }
+        // A haptic when a refresh shows a storm beginning, or rising a category.
+        .stormOnsetFeedback(model.stormAlert)
         #if os(iOS) || os(visionOS)
         .refreshable { await model.load(force: true) }
         #endif
